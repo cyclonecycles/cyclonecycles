@@ -1,692 +1,414 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Cyclone Cycles — Houston's Neighborhood Bike Shop</title>
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PSRH2H9JJK"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-PSRH2H9JJK');
-  </script>
-  <meta name="description" content="Cyclone Cycles — repairs, new & used bikes, parts, and Sunday community events. Now at 4215 Bellaire Blvd, Houston TX 77025. Call (713) 668-2104." />
-  <style>
-    /* ── Reset & Base ── */
-    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-    :root {
-      --green:  #1e4d2b;
-      --green2: #2a6b3c;
-      --amber:  #d4830a;
-      --gold:   #f0a500;
-      --cream:  #fdf8ee;
-      --white:  #ffffff;
-      --text:   #1a1a1a;
-      --muted:  #555;
-      --radius: 10px;
-    }
-    html { scroll-behavior: smooth; }
-    body {
-      font-family: Georgia, 'Times New Roman', serif;
-      background: var(--cream);
-      color: var(--text);
-      line-height: 1.6;
-    }
-    a { color: inherit; text-decoration: none; }
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Cyclone Cycles — Houston's Neighborhood Bike Shop, now at 4215 Bellaire Blvd</title>
+<meta name="description" content="Family-run Houston bike shop for over 30 years. Repairs and tune-ups (often same day), used bikes and trade-ins, hard-to-find parts, e-bike service. Now at 4215 Bellaire Blvd. Call (713) 668-2104.">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PSRH2H9JJK"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PSRH2H9JJK');
+</script>
+<link rel="icon" href="img/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;1,700;1,800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BicycleStore",
+  "name": "Cyclone Cycles",
+  "telephone": "+1-713-668-2104",
+  "address": {"@type": "PostalAddress", "streetAddress": "4215 Bellaire Blvd", "addressLocality": "Houston", "addressRegion": "TX", "postalCode": "77025"},
+  "geo": {"@type": "GeoCoordinates", "latitude": 29.7056017, "longitude": -95.4465302},
+  "openingHours": ["Mo-Fr 10:00-19:00", "Sa 10:00-18:00", "Su 12:00-18:00"],
+  "aggregateRating": {"@type": "AggregateRating", "ratingValue": "4.3", "reviewCount": "110"}
+}
+</script>
+<style>
+:root {
+  --ink: #1d2125;
+  --ink-soft: #545b63;
+  --paper: #f7f5f1;
+  --card: #ffffff;
+  --line: #e4e0d8;
+  --red: #d8322a;
+  --red-dark: #b0241d;
+  --char: #2a2f35;
+  --gold: #f2b631;
+  --max: 1120px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--paper); color: var(--ink);
+  font: 17px/1.6 Inter, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; }
+h1, h2, h3 { font-family: "Barlow Condensed", "Arial Narrow", sans-serif; line-height: 1.05; margin: 0 0 .45em; letter-spacing: .005em; }
+h1, h2 { font-style: italic; font-weight: 800; text-transform: uppercase; }
+h2 { font-size: clamp(2.1rem, 4.2vw, 3.1rem); }
+h3 { font-size: 1.45rem; font-weight: 700; }
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 20px; }
+.eyebrow { font-size: .78rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--red); margin: 0 0 .75rem; }
+section { padding: 88px 0; }
 
-    /* ── Nav ── */
-    nav {
-      background: var(--green);
-      padding: 0.75rem 1.5rem;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      position: sticky;
-      top: 0;
-      z-index: 100;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.3);
-    }
-    .nav-brand {
-      color: var(--gold);
-      font-size: 1.3rem;
-      font-weight: bold;
-      letter-spacing: 0.03em;
-    }
-    .nav-links {
-      display: flex;
-      gap: 1.5rem;
-      list-style: none;
-    }
-    .nav-links a {
-      color: var(--cream);
-      font-size: 0.9rem;
-      letter-spacing: 0.04em;
-      transition: color 0.2s;
-    }
-    .nav-links a:hover { color: var(--gold); }
-    @media (max-width: 600px) {
-      .nav-links { display: none; }
-    }
+/* header */
+header.top {
+  position: sticky; top: 0; z-index: 20;
+  background: rgba(255,255,255,.97); backdrop-filter: blur(6px);
+  border-bottom: 1px solid var(--line);
+}
+header.top .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; gap: 16px; }
+.brand img { height: 46px; width: auto; }
+nav a { color: var(--ink-soft); text-decoration: none; font-size: .92rem; font-weight: 500; margin-left: 22px; }
+nav a:hover { color: var(--red); }
+.btn {
+  display: inline-flex; align-items: center; gap: .5em; text-decoration: none;
+  background: var(--red); color: #fff; font-weight: 600; padding: 12px 20px; border-radius: 6px;
+  transition: background .15s;
+}
+.btn:hover { background: var(--red-dark); }
+.btn.ghost { background: transparent; border: 1.5px solid rgba(255,255,255,.65); }
+.btn.ghost:hover { background: rgba(255,255,255,.12); }
+header .btn { padding: 9px 14px; font-size: .92rem; }
 
-    /* ── Hero ── */
-    #hero {
-      background: var(--white);
-      color: var(--text);
-      padding: 3rem 1.5rem 2.5rem;
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-    }
-    .new-location-banner {
-      display: inline-block;
-      background: var(--gold);
-      color: var(--green);
-      font-size: 0.85rem;
-      font-weight: bold;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      padding: 0.35rem 1.1rem;
-      border-radius: 999px;
-      margin-bottom: 1.25rem;
-      animation: pulse 2.5s ease-in-out infinite;
-    }
-    @keyframes pulse {
-      0%, 100% { box-shadow: 0 0 0 0 rgba(240,165,0,0.5); }
-      50%       { box-shadow: 0 0 0 8px rgba(240,165,0,0); }
-    }
-    .hero-img {
-      width: min(480px, 90vw);
-      height: auto;
-      border-radius: 12px;
-      margin: 0 auto 1.5rem;
-      display: block;
-      box-shadow: 0 8px 32px rgba(0,0,0,0.4);
-    }
-    #hero h1 {
-      font-size: clamp(2.2rem, 7vw, 3.8rem);
-      letter-spacing: 0.04em;
-      line-height: 1.1;
-      color: var(--green);
-      text-shadow: none;
-    }
-    #hero p.tagline {
-      font-size: 1.1rem;
-      color: var(--muted);
-      margin-top: 0.5rem;
-      margin-bottom: 1.5rem;
-      font-style: italic;
-    }
-    .hero-address {
-      background: var(--cream);
-      border: 1px solid rgba(0,0,0,0.1);
-      border-radius: var(--radius);
-      display: inline-block;
-      padding: 0.75rem 1.5rem;
-      margin-bottom: 1.75rem;
-      font-size: 1rem;
-    }
-    .hero-address strong { color: var(--green); display: block; font-size: 1.2rem; }
-    .cta-group {
-      display: flex;
-      gap: 1rem;
-      justify-content: center;
-      flex-wrap: wrap;
-    }
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      padding: 0.8rem 1.6rem;
-      border-radius: 999px;
-      font-size: 1rem;
-      font-family: inherit;
-      font-weight: bold;
-      cursor: pointer;
-      border: none;
-      transition: transform 0.15s, box-shadow 0.15s;
-    }
-    .btn:active { transform: scale(0.97); }
-    .btn-primary {
-      background: var(--gold);
-      color: var(--green);
-      box-shadow: 0 4px 14px rgba(240,165,0,0.4);
-    }
-    .btn-primary:hover { box-shadow: 0 6px 18px rgba(240,165,0,0.55); }
-    .btn-outline {
-      background: transparent;
-      color: var(--green);
-      border: 2px solid rgba(30,77,43,0.4);
-    }
-    .btn-outline:hover { border-color: var(--green); background: rgba(30,77,43,0.06); }
+/* moved banner */
+.moved { background: var(--red); color: #fff; text-align: center; font-size: .95rem; padding: 9px 16px; }
+.moved a { color: #fff; font-weight: 600; }
 
-    /* ── Section commons ── */
-    section { padding: 4rem 1.5rem; }
-    .container { max-width: 860px; margin: 0 auto; }
-    .section-label {
-      font-size: 0.75rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--amber);
-      font-family: Arial, sans-serif;
-      margin-bottom: 0.4rem;
-    }
-    h2 {
-      font-size: clamp(1.6rem, 5vw, 2.4rem);
-      color: var(--green);
-      margin-bottom: 1.25rem;
-      line-height: 1.2;
-    }
-    .divider {
-      width: 60px;
-      height: 4px;
-      background: var(--gold);
-      border-radius: 2px;
-      margin: 0 0 2rem;
-    }
+/* hero */
+.hero {
+  position: relative; color: #fff; min-height: min(84vh, 740px); display: flex; align-items: flex-end;
+  background: #111 url(img/interior.webp) center 40% / cover no-repeat;
+  padding: 0;
+}
+.hero::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(18,20,23,.93) 0%, rgba(18,20,23,.78) 45%, rgba(18,20,23,.2) 100%),
+              linear-gradient(0deg, rgba(18,20,23,.7) 0%, transparent 40%);
+}
+.hero .wrap { position: relative; padding-top: 120px; padding-bottom: 72px; }
+.hero h1 { font-size: clamp(3rem, 7.5vw, 5.6rem); max-width: 11ch; margin-bottom: .3em; }
+.hero h1 em { color: var(--red); font-style: inherit; }
+.hero p.lede { font-size: clamp(1.05rem, 1.6vw, 1.25rem); max-width: 34rem; color: #e6e8eb; margin: 0 0 1.8rem; }
+.hero .ctas { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 2rem; }
+.rating { display: inline-flex; align-items: center; gap: 10px; font-size: .95rem; color: #dfe2e6; text-decoration: none; }
+.stars { color: var(--gold); letter-spacing: 2px; }
 
-    /* ── Map ── */
-    #location { background: var(--white); }
-    .map-wrap {
-      border-radius: var(--radius);
-      overflow: hidden;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.12);
-      margin-top: 1.5rem;
-    }
-    .map-wrap iframe {
-      width: 100%;
-      height: 360px;
-      border: none;
-      display: block;
-    }
-    .location-details {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 1.25rem;
-      margin-top: 1.5rem;
-    }
-    .location-card {
-      background: var(--cream);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      border-left: 4px solid var(--gold);
-    }
-    .location-card h3 {
-      color: var(--green);
-      font-size: 1rem;
-      margin-bottom: 0.4rem;
-      font-family: Arial, sans-serif;
-      letter-spacing: 0.03em;
-    }
-    .location-card p, .location-card a {
-      font-size: 0.95rem;
-      color: var(--muted);
-      line-height: 1.7;
-    }
-    .location-card a:hover { color: var(--amber); }
+/* trust strip */
+.strip { background: var(--char); color: #fff; padding: 26px 0; }
+.strip .wrap { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+.strip b { display: block; font-family: "Barlow Condensed", sans-serif; font-style: italic; font-weight: 800; font-size: 1.9rem; text-transform: uppercase; line-height: 1.1; }
+.strip span { font-size: .85rem; color: #b9bfc6; }
 
-    /* ── Services ── */
-    #services { background: var(--cream); }
-    .services-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 1.25rem;
-      margin-top: 0.5rem;
-    }
-    .service-card {
-      background: var(--white);
-      border-radius: var(--radius);
-      padding: 1.5rem 1.25rem;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-      text-align: center;
-      transition: transform 0.2s, box-shadow 0.2s;
-    }
-    .service-card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 6px 20px rgba(0,0,0,0.12);
-    }
-    .service-icon {
-      font-size: 2.2rem;
-      margin-bottom: 0.75rem;
-      display: block;
-    }
-    .service-card h3 {
-      color: var(--green);
-      font-size: 1.05rem;
-      margin-bottom: 0.4rem;
-    }
-    .service-card p {
-      font-size: 0.88rem;
-      color: var(--muted);
-    }
+/* about */
+.about { display: grid; grid-template-columns: 1.05fr 1fr; gap: 56px; align-items: center; }
+.about blockquote {
+  margin: 0; font-family: "Barlow Condensed", sans-serif; font-weight: 600; font-size: clamp(1.6rem, 2.8vw, 2.2rem); line-height: 1.2;
+  border-left: 5px solid var(--red); padding-left: 24px;
+}
+.about blockquote cite { display: block; font: 500 .9rem Inter, sans-serif; color: var(--ink-soft); margin-top: 16px; font-style: normal; }
+.about figure { margin: 0; }
+.about figure img { border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.about figcaption { font-size: .85rem; color: var(--ink-soft); margin-top: 8px; }
+.about p { color: var(--ink-soft); }
 
-    /* ── Sunday events ── */
-    #sunday {
-      background: var(--green);
-      color: var(--white);
-    }
-    #sunday .section-label { color: var(--gold); }
-    #sunday h2 { color: var(--white); }
-    .sunday-inner {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 2.5rem;
-      align-items: center;
-    }
-    @media (max-width: 640px) {
-      .sunday-inner { grid-template-columns: 1fr; }
-    }
-    .sunday-text p {
-      color: #cfe8d5;
-      font-size: 1.05rem;
-      margin-bottom: 1rem;
-    }
-    .sunday-highlight {
-      background: rgba(255,255,255,0.1);
-      border: 1px solid rgba(255,255,255,0.2);
-      border-radius: var(--radius);
-      padding: 1.25rem;
-      font-size: 1.05rem;
-      font-style: italic;
-      color: var(--gold);
-      line-height: 1.7;
-    }
-    .sunday-visual {
-      display: flex;
-      flex-direction: column;
-      gap: 1rem;
-    }
-    .event-badge {
-      background: rgba(240,165,0,0.15);
-      border: 1px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 1rem 1.25rem;
-      display: flex;
-      align-items: center;
-      gap: 0.75rem;
-    }
-    .event-badge span:first-child { font-size: 1.8rem; }
-    .event-badge-text strong { color: var(--gold); display: block; }
-    .event-badge-text small { color: #cfe8d5; font-size: 0.85rem; }
+/* new location */
+.newloc { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.newloc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
+.newloc-photos { display: grid; grid-template-columns: 1.4fr 1fr; gap: 10px; }
+.newloc-photos img { border-radius: 8px; width: 100%; height: 300px; object-fit: cover; }
+.newloc p { color: var(--ink-soft); }
+.newloc .addr { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.8rem; color: var(--ink); line-height: 1.1; margin: 8px 0 18px; }
 
-    /* ── About ── */
-    #about { background: var(--white); }
-    .about-inner {
-      display: grid;
-      grid-template-columns: 1fr 2fr;
-      gap: 2.5rem;
-      align-items: start;
-    }
-    @media (max-width: 600px) {
-      .about-inner { grid-template-columns: 1fr; }
-    }
-    .about-mark-icon {
-      background: var(--green);
-      border-radius: 50%;
-      width: 140px;
-      height: 140px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-size: 4rem;
-      margin: 0 auto;
-      box-shadow: 0 4px 16px rgba(0,0,0,0.15);
-    }
-    .award-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 0.5rem;
-      background: #fff8e1;
-      border: 1px solid var(--gold);
-      border-radius: var(--radius);
-      padding: 0.5rem 0.9rem;
-      font-size: 0.85rem;
-      color: var(--amber);
-      font-family: Arial, sans-serif;
-      margin-top: 1rem;
-    }
-    .traits {
-      margin-top: 1rem;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.5rem;
-    }
-    .trait {
-      background: #e8f4ec;
-      color: var(--green2);
-      border-radius: 999px;
-      padding: 0.3rem 0.9rem;
-      font-size: 0.85rem;
-      font-family: Arial, sans-serif;
-    }
+/* services */
+.services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; margin-top: 36px; }
+.svc { background: var(--card); border: 1px solid var(--line); border-radius: 10px; overflow: hidden; display: flex; flex-direction: column; }
+.svc img { aspect-ratio: 16/10; object-fit: cover; width: 100%; }
+.svc div { padding: 18px 20px 22px; }
+.svc p { margin: 0; color: var(--ink-soft); font-size: .95rem; }
+.svc q { display: block; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line); font-size: .88rem; font-style: italic; color: var(--ink); quotes: "“" "”"; }
 
-    /* ── Photos placeholder ── */
-    #gallery { background: var(--cream); }
-    .gallery-placeholder {
-      background: var(--white);
-      border: 2px dashed #ccc;
-      border-radius: var(--radius);
-      padding: 3rem 1.5rem;
-      text-align: center;
-      color: var(--muted);
-      margin-top: 1rem;
-    }
-    .gallery-placeholder p { font-size: 0.95rem; margin-top: 0.5rem; }
+/* reviews */
+.reviews { background: var(--ink); color: #fff; }
+.reviews .eyebrow { color: var(--gold); }
+.reviews-head { display: flex; justify-content: space-between; align-items: end; gap: 20px; flex-wrap: wrap; }
+.big-rating { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 3.6rem; line-height: 1; }
+.big-rating small { font: 400 .95rem Inter, sans-serif; color: #b9bfc6; display: block; margin-top: 6px; }
+.quotes { columns: 3 300px; column-gap: 20px; margin-top: 40px; }
+.quote { break-inside: avoid; background: #2b3036; border-radius: 10px; padding: 22px; margin: 0 0 20px; }
+.quote p { margin: 0 0 14px; color: #eceef0; }
+.quote footer { font-size: .85rem; color: #a3aab2; }
+.quote .stars { font-size: .85rem; }
+.reviews .more { margin-top: 16px; display: flex; flex-wrap: wrap; align-items: center; gap: 24px; }
+.reviews .more a:not(.btn) { color: var(--gold); }
 
-    /* ── Reviews CTA ── */
-    #reviews {
-      background: var(--amber);
-      color: var(--white);
-      text-align: center;
-    }
-    #reviews h2 { color: var(--white); }
-    #reviews p { font-size: 1.1rem; margin-bottom: 1.75rem; max-width: 540px; margin-left: auto; margin-right: auto; }
-    .stars { font-size: 2rem; margin-bottom: 0.5rem; letter-spacing: 0.1em; }
-    .btn-white {
-      background: var(--white);
-      color: var(--amber);
-      font-weight: bold;
-    }
-    .btn-white:hover { background: #fff8e1; }
+/* sundays */
+.sunday { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
+.sunday img { border-radius: 10px; aspect-ratio: 4/3; object-fit: cover; width: 100%; }
+.sunday p { color: var(--ink-soft); }
+.sunday q { display: block; font-style: italic; color: var(--ink); border-left: 4px solid var(--gold); padding-left: 16px; margin: 20px 0; quotes: "“" "”"; }
 
-    /* ── Footer ── */
-    footer {
-      background: var(--green);
-      color: #cfe8d5;
-      padding: 2.5rem 1.5rem;
-      text-align: center;
-    }
-    .footer-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
-      gap: 1.5rem;
-      max-width: 760px;
-      margin: 0 auto 2rem;
-      text-align: left;
-    }
-    footer h3 {
-      color: var(--gold);
-      font-size: 0.9rem;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 0.6rem;
-      font-family: Arial, sans-serif;
-    }
-    footer p, footer a {
-      font-size: 0.9rem;
-      line-height: 1.8;
-      color: #cfe8d5;
-    }
-    footer a:hover { color: var(--gold); }
-    .footer-bottom {
-      border-top: 1px solid rgba(255,255,255,0.15);
-      padding-top: 1.25rem;
-      font-size: 0.8rem;
-      color: rgba(207,232,213,0.6);
-    }
-  </style>
+/* gallery */
+.gallery { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 200px; gap: 10px; margin-top: 32px; }
+.gallery img { width: 100%; height: 100%; object-fit: cover; border-radius: 6px; }
+.gallery .tall { grid-row: span 2; }
+.gallery .wide { grid-column: span 2; }
+
+/* faq */
+.faqsec { background: var(--card); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.faq { display: grid; grid-template-columns: 1fr 1.4fr; gap: 56px; }
+details { border-bottom: 1px solid var(--line); padding: 18px 0; }
+summary { cursor: pointer; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 16px; }
+summary::-webkit-details-marker { display: none; }
+summary::after { content: "+"; font-size: 1.3rem; line-height: 1; color: var(--red); }
+details[open] summary::after { content: "–"; }
+details p { color: var(--ink-soft); margin: 12px 0 0; }
+
+/* visit */
+.visit-grid { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: stretch; }
+.hours { width: 100%; border-collapse: collapse; margin: 16px 0 28px; }
+.hours td { padding: 7px 0; border-bottom: 1px solid var(--line); }
+.hours td:last-child { text-align: right; color: var(--ink-soft); }
+.visit address { font-style: normal; font-size: 1.1rem; margin-bottom: 20px; }
+.visit .phone { font-family: "Barlow Condensed", sans-serif; font-weight: 700; font-size: 1.9rem; text-decoration: none; display: inline-flex; gap: .4em; align-items: center; margin: 4px 0 20px; padding: 8px 20px; border: 2px solid var(--ink); border-radius: 8px; }
+.visit .phone:hover { background: var(--ink); color: #fff; }
+.map { border: 0; width: 100%; height: 100%; min-height: 380px; border-radius: 10px; }
+
+footer.bottom { background: var(--ink); color: #949ca5; font-size: .85rem; padding: 32px 0; }
+footer.bottom .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+/* mobile call bar */
+.callbar { display: none; }
+
+@media (max-width: 900px) {
+  nav { display: none; }
+  section { padding: 64px 0; }
+  .strip .wrap { grid-template-columns: repeat(2, 1fr); }
+  .about, .faq, .visit-grid, .newloc-grid, .sunday { grid-template-columns: 1fr; gap: 32px; }
+  .services-grid { grid-template-columns: 1fr 1fr; }
+  .gallery { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 160px; }
+  .hero::before { background: linear-gradient(0deg, rgba(18,20,23,.95) 0%, rgba(18,20,23,.72) 55%, rgba(18,20,23,.38) 100%); }
+}
+@media (max-width: 600px) {
+  body { padding-bottom: 64px; }
+  header .btn { display: none; }
+  .brand img { height: 38px; }
+  .services-grid { grid-template-columns: minmax(0,1fr); }
+  .newloc-photos img { height: 200px; }
+  .callbar {
+    display: flex; position: fixed; bottom: 0; left: 0; right: 0; z-index: 30;
+    background: var(--red); color: #fff; text-decoration: none; align-items: center;
+    height: 60px; font-weight: 600; font-size: 1.05rem; gap: 10px;
+    justify-content: flex-start; padding: 0 168px 0 16px; /* keep clear of Netlify's free-plan badge, bottom right */
+  }
+}
+</style>
 </head>
 <body>
 
-<!-- ── Navigation ── -->
-<nav>
-  <span class="nav-brand">Cyclone Cycles</span>
-  <ul class="nav-links">
-    <li><a href="#location">Find Us</a></li>
-    <li><a href="#services">Services</a></li>
-    <li><a href="#sunday">Sundays</a></li>
-    <li><a href="#about">About</a></li>
-    <li><a href="#reviews">Reviews</a></li>
-  </ul>
-</nav>
+<div class="moved">We've moved! Find us now at <a href="#visit">4215 Bellaire Blvd</a>. Same shop, same people.</div>
 
-<!-- ── Hero ── -->
-<section id="hero">
-  <div class="new-location-banner">&#x1F4CD; New Location — We Moved!</div>
-
-  <img src="cyclonecyclesnewlogosmall.png" alt="Cyclone Cycles logo" class="hero-img" />
-
-  <h1>Cyclone Cycles</h1>
-  <p class="tagline">Houston's Neighborhood Bike Shop</p>
-
-  <div class="hero-address">
-    <strong>4215 Bellaire Blvd, Houston TX 77025</strong>
-    Mon–Fri 10am–7pm &nbsp;|&nbsp; Sat 10am–6pm &nbsp;|&nbsp; Sun Noon–4pm
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><img src="img/logo.webp" width="480" height="133" alt="Cyclone Cycles"></a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#reviews">Reviews</a>
+      <a href="#sundays">Sundays</a>
+      <a href="#faq">FAQ</a>
+      <a href="#visit">Visit</a>
+    </nav>
+    <a class="btn track-call" href="tel:+17136682104">Call (713) 668-2104</a>
   </div>
+</header>
 
-  <div class="cta-group">
-    <a href="tel:7136682104" class="btn btn-primary" id="btn-call">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M6.6 10.8c1.4 2.8 3.8 5.1 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1-9.4 0-17-7.6-17-17 0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1L6.6 10.8z"/></svg>
-      Call (713) 668-2104
-    </a>
-    <a href="#location" class="btn btn-outline">
-      <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
-      Get Directions
+<section class="hero">
+  <div class="wrap">
+    <p class="eyebrow" style="color:var(--gold)">Houston · Bellaire Blvd near Stella Link</p>
+    <h1>Your neighborhood <em>bike shop.</em></h1>
+    <p class="lede">Family-run for more than 30 years. Repairs and tune-ups, often the same day. Used bikes, trade-ins, and the hard-to-find part nobody else has in stock. Come talk bikes with Mark and Daniel.</p>
+    <div class="ctas">
+      <a class="btn track-call" href="tel:+17136682104">Call (713) 668-2104</a>
+      <a class="btn ghost" href="#visit">Hours &amp; directions</a>
+    </div>
+    <a class="rating" href="https://www.google.com/maps/search/?api=1&query=Cyclone%20Cycles&query_place_id=ChIJzZC9WLfBQIYR7JVfhIeHL6Y" target="_blank" rel="noopener">
+      <span class="stars">★★★★★</span> 83 five-star reviews on Google
     </a>
   </div>
 </section>
 
-<!-- ── Location & Map ── -->
-<section id="location">
-  <div class="container">
-    <p class="section-label">Find Us</p>
-    <h2>Our New Location</h2>
-    <div class="divider"></div>
-    <p>We recently moved — if Google or Yelp sent you to the old Stella Link address, we're sorry! Come find us on Bellaire.</p>
+<div class="strip">
+  <div class="wrap">
+    <div><b>30+ years</b><span>Customers since 1990</span></div>
+    <div><b>Same day</b><span>Flats &amp; quick fixes, often while you wait</span></div>
+    <div><b>Used bikes</b><span>Trade-ins welcome</span></div>
+    <div><b>Parts in stock</b><span>Old-school bikes included</span></div>
+  </div>
+</div>
 
-    <div class="map-wrap">
-      <iframe
-        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d6930.97729441191!2d-95.44911048946862!3d29.705601674992092!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x8640c1b9fcf8951b%3A0xb78fed471e4b88aa!2s4215%20Bellaire%20Blvd%2C%20Houston%2C%20TX%2077025!5e0!3m2!1sen!2sus!4v1775273348188!5m2!1sen!2sus"
-        loading="lazy"
-        referrerpolicy="no-referrer-when-downgrade"
-        title="Cyclone Cycles map — 4215 Bellaire Blvd, Houston TX 77025"
-        allowfullscreen>
-      </iframe>
+<section>
+  <div class="wrap about">
+    <div>
+      <p class="eyebrow">Meet Mark</p>
+      <blockquote>
+        “The owner Mark is very nice and knowledgeable, not the snobby or rude bunch you often find in other bike shops.”
+        <cite>— Gregg W., Google review</cite>
+      </blockquote>
+      <p style="margin-top:28px">Cyclone Cycles is a small, family-run shop, not a chain. Mark has been fixing and selling bikes in Houston for decades, with Daniel as head mechanic, and some customers have been coming back for nearly 30 years. One bought his first “real” bike from Mark in 2001, back when the shop was in a house near the Med Center.</p>
+      <p>Come in for a tube and you may leave an hour later knowing a lot more about bikes. Mark loves to talk shop, and he'll tell you honestly what your bike needs and what it doesn't.</p>
     </div>
+    <figure>
+      <img src="img/mark-fitting-800.webp" srcset="img/mark-fitting-800.webp 800w, img/mark-fitting.webp 1440w" sizes="(max-width:900px) 100vw, 520px" alt="Mark adjusting a customer's bike in the parking lot" loading="lazy">
+      <figcaption>Mark dialing in a customer's bike before she rides off.</figcaption>
+    </figure>
+  </div>
+</section>
 
-    <div class="location-details">
-      <div class="location-card">
-        <h3>Address</h3>
-        <p>4215 Bellaire Blvd<br>Houston, TX 77025</p>
-        <a href="https://maps.google.com/?q=4215+Bellaire+Blvd+Houston+TX+77025" target="_blank" rel="noopener">Open in Google Maps &rarr;</a>
-      </div>
-      <div class="location-card">
-        <h3>Hours</h3>
-        <p>
-          Mon – Fri: 10am – 7pm<br>
-          Saturday: 10am – 6pm<br>
-          Sunday: Noon – 4pm
-        </p>
-      </div>
-      <div class="location-card">
-        <h3>Contact</h3>
-        <p>
-          <a href="tel:7136682104">(713) 668-2104</a><br>
-          <a href="mailto:info@cyclonecycles.com">info@cyclonecycles.com</a>
-        </p>
-      </div>
+<section class="newloc">
+  <div class="wrap newloc-grid">
+    <div>
+      <p class="eyebrow">New location</p>
+      <h2>We moved to Bellaire.</h2>
+      <p class="addr">4215 Bellaire Blvd<br>Houston, TX 77025</p>
+      <p>If Google or an old bookmark sent you to Stella Link, we're sorry! We're a short ride away now, on Bellaire, with parking right out front. Same shop, same people, same packed walls of parts.</p>
+      <p style="font-style:italic;color:var(--ink)">“New location, same great service! Daniel fixed a broken stem in a flash and I was on my way!” <span style="font-style:normal;color:var(--ink-soft)">— Ann S., March 2026</span></p>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Cyclone%20Cycles&destination_place_id=ChIJzZC9WLfBQIYR7JVfhIeHL6Y" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <div class="newloc-photos">
+      <img src="img/storefront-800.webp" alt="Cyclone Cycles storefront with sales, service, repairs and trade-ins signs" loading="lazy">
+      <img src="img/new-window-800.webp" alt="Cyclone Cycles window sign reading 4215 Bellaire Blvd, with bikes at the rack" loading="lazy">
     </div>
   </div>
 </section>
 
-<!-- ── Services ── -->
 <section id="services">
-  <div class="container">
-    <p class="section-label">What We Do</p>
-    <h2>Full-Service Bike Shop</h2>
-    <div class="divider"></div>
+  <div class="wrap">
+    <p class="eyebrow">What we do</p>
+    <h2>Fix it, find it, or trade it in.</h2>
     <div class="services-grid">
-      <div class="service-card">
-        <span class="service-icon">🔧</span>
-        <h3>Repairs &amp; Tune-Ups</h3>
-        <p>From flat fixes to full overhauls. Quick turnarounds — often same day.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">🚲</span>
-        <h3>New Bikes</h3>
-        <p>Curated selection of quality bikes for every rider and budget.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">♻️</span>
-        <h3>Used Bikes</h3>
-        <p>Houston Press "Best Place to Get a Used Bicycle." Honest prices, great value.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">⚙️</span>
-        <h3>Parts &amp; Accessories</h3>
-        <p>Tubes, tires, helmets, locks, lights, and more in stock.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">⚡</span>
-        <h3>E-Bike Service</h3>
-        <p>Repair and maintenance for electric bikes. Battery and motor expertise.</p>
-      </div>
-      <div class="service-card">
-        <span class="service-icon">💬</span>
-        <h3>Free Advice</h3>
-        <p>Mark has decades of experience. Come in with questions — he loves to talk bikes.</p>
-      </div>
+      <div class="svc"><img src="img/workbench-800.webp" alt="Bike on the workbench in the repair shop" loading="lazy"><div><h3>Repairs &amp; tune-ups</h3><p>Flats, brakes, shifting, wheel truing and full overhauls. Small jobs are often done the same day, sometimes while you wait.</p><q>They fixed it in like 20 minutes. I just went for a coffee and my bike was ready to go.</q></div></div>
+      <div class="svc"><img src="img/used-white-800.webp" alt="A used single-speed bike for sale" loading="lazy"><div><h3>Used bikes &amp; trade-ins</h3><p>Honest prices on quality used bikes, checked over before they go out the door. Bring in your old bike to trade or sell.</p><q>This is the only bike shop around that have actual used bikes for sale.</q></div></div>
+      <div class="svc"><img src="img/wheel-wall-800.webp" alt="Walls of wheels, tires and bikes inside the shop" loading="lazy"><div><h3>Parts, even the rare ones</h3><p>Tubes, tires, racks, locks and lights, plus parts for older bikes that other shops have to special-order for days.</p><q>Cyclone Cycles was the only place that had the right part.</q></div></div>
+      <div class="svc"><img src="img/repair-stand-800.webp" alt="E-bike and road bike in the repair area" loading="lazy"><div><h3>E-bike service</h3><p>Flats, brakes and adjustments for e-bikes and scooters, including the kids' ones.</p><q>My son's e-bike got a flat tire and they got it fixed the same day.</q></div></div>
+      <div class="svc"><img src="img/used-cruiser-800.webp" alt="A comfort bike ready for a new owner" loading="lazy"><div><h3>The right fit</h3><p>Tall rider, first bike at 32, or a body that standard frames don't suit? We'll find a bike that fits you, not just one that's in stock.</p><q>I was looking for an extra large bike for weeks and no store had one in stock. Mark not only found one for me…</q></div></div>
+      <div class="svc"><img src="img/kids-bikes-800.webp" alt="Kids' balance bike and scooter" loading="lazy"><div><h3>Racks, kids' bikes &amp; odd jobs</h3><p>We'll mount your car rack, fix the grandkids' scooter, or build the “Frankenbike” nobody else would take on.</p><q>These guys have seen and done it all!</q></div></div>
     </div>
   </div>
 </section>
 
-<!-- ── Sunday Events ── -->
-<section id="sunday">
-  <div class="container">
-    <p class="section-label">Community</p>
-    <h2>Sunday Hangouts at the Shop</h2>
-    <div class="divider" style="background:var(--gold);"></div>
-    <div class="sunday-inner">
-      <div class="sunday-text">
-        <p>Most Sundays, Cyclone Cycles is more than a bike shop — it's a neighborhood gathering place. Stop by, roll in on your bike, and hang out with the community.</p>
-        <div class="sunday-highlight">
-          "Bring your bike, bring a friend. We'll fix it while the crawfish boil."
-        </div>
-      </div>
-      <div class="sunday-visual">
-        <div class="event-badge">
-          <span>🦞</span>
-          <div class="event-badge-text">
-            <strong>Crawfish Boils</strong>
-            <small>Most Sundays — come hungry</small>
-          </div>
-        </div>
-        <div class="event-badge">
-          <span>🔥</span>
-          <div class="event-badge-text">
-            <strong>BBQ Days</strong>
-            <small>Good food, great company</small>
-          </div>
-        </div>
-        <div class="event-badge">
-          <span>🚲</span>
-          <div class="event-badge-text">
-            <strong>Ride-Ins Welcome</strong>
-            <small>Drop off your bike while you chill</small>
-          </div>
-        </div>
-        <p style="color:#cfe8d5;font-size:0.85rem;margin-top:0.5rem;">Shop open Sun Noon–4pm · Events vary · Follow us or call ahead</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ── About Mark ── -->
-<section id="about">
-  <div class="container">
-    <p class="section-label">About</p>
-    <h2>Meet Mark</h2>
-    <div class="divider"></div>
-    <div class="about-inner">
-      <div style="text-align:center;">
-        <div class="about-mark-icon">🧑‍🔧</div>
-        <div class="award-badge">
-          🏆 Houston Press Best Used Bicycle Shop 2011
-        </div>
-      </div>
+<section class="reviews" id="reviews">
+  <div class="wrap">
+    <div class="reviews-head">
       <div>
-        <p style="font-size:1.05rem;margin-bottom:1rem;">Mark has been in the bicycle industry for decades. He opened Cyclone Cycles because he believes everyone deserves a good bike at a fair price — and that a local bike shop should feel like home.</p>
-        <p style="font-size:1.05rem;margin-bottom:1rem;">Don't be surprised if you come in for a tube and leave an hour later having learned more about bikes than you ever expected. That's just Mark.</p>
-        <div class="traits">
-          <span class="trait">Decades of experience</span>
-          <span class="trait">Fair pricing</span>
-          <span class="trait">Quick turnarounds</span>
-          <span class="trait">Honest advice</span>
-          <span class="trait">Community builder</span>
-          <span class="trait">Welcoming atmosphere</span>
-        </div>
+        <p class="eyebrow">What riders say</p>
+        <h2 style="margin:0">“You feel like a part of the family.”</h2>
       </div>
+      <div class="big-rating">83 <span class="stars" style="font-size:1.4rem">★★★★★</span><small>five-star reviews on Google</small></div>
+    </div>
+    <div class="quotes">
+      <blockquote class="quote"><p>I took my bike to the “big box” store up the street for 2 new tires. After suffering through a ridiculous wait, I left and headed south to try Cyclone. The guy that ran the store was great – he fixed me up with 2 new tires and even lubed my chain/gears, adjusted gears – all without me even asking and him charging me. It took him 20 minutes.</p><footer><span class="stars">★★★★★</span> Stephen K. · 2025</footer></blockquote>
+      <blockquote class="quote"><p>A great shop! I have been a customer for 29 years. Mark and Daniel are the best!</p><footer><span class="stars">★★★★★</span> Jack P.</footer></blockquote>
+      <blockquote class="quote"><p>Took my old bike in for new tubes/tires Friday after work. Also, got a basket attached too. It was ready Saturday afternoon! Great service, super reasonable prices. Friendly folks and loved meeting the fur babies!</p><footer><span class="stars">★★★★★</span> Marie P. · 2026</footer></blockquote>
+      <blockquote class="quote"><p>I went there for the first time for a bike build and they finished it by the next day! I had never ridden a road bike before, so when I went to pick it up they were sharing and showing me how to do everything… by the time you walk out the door you feel like a part of the family.</p><footer><span class="stars">★★★★★</span> Sara W.</footer></blockquote>
+      <blockquote class="quote"><p>Had some trouble adjusting my bike seat Sunday morning. Brought it in, and immediately, the boss came out, looked it over, and fixed it right then and there!! And, he also made some minor adjustments to other bike functions.</p><footer><span class="stars">★★★★★</span> Lee E. · 2026</footer></blockquote>
+      <blockquote class="quote"><p>Then Hurricane Harvey hit and I needed 4 bikes overhauled. A point of honesty, they didn't do ‘extra’ work after understanding it was covered by flood insurance… For 5 stars, you have to appreciate hearing some stories and salty banter.</p><footer><span class="stars">★★★★★</span> Samuel F.</footer></blockquote>
+      <blockquote class="quote"><p>I went here to get a bike for me which is not easy because of the way my body is built. I was treated with care and respect and patience. Found a great used bike here that was priced fairly.</p><footer><span class="stars">★★★★★</span> Elisabeth S.</footer></blockquote>
+      <blockquote class="quote"><p>My bike is a 1980's Trek. I called around to pretty much every bike shop in Houston and Cyclone Cycles was the only place that had the right part. The mechanic fixed the axle and trued my wheel in no time at all.</p><footer><span class="stars">★★★★★</span> Thaint E.</footer></blockquote>
+      <blockquote class="quote"><p>Really great owners and mechanics at Cyclone with fair pricing and awesome work. Lead times are very short and the service is always very friendly. Keep an eye out for Mando the shop dog who is such a good boy and deserves every pet.</p><footer><span class="stars">★★★★★</span> Jason W.</footer></blockquote>
+    </div>
+    <div class="more">
+      <a class="btn track-review" href="https://search.google.com/local/writereview?placeid=ChIJzZC9WLfBQIYR7JVfhIeHL6Y" target="_blank" rel="noopener">★ Leave a review on Google</a>
+      <a href="https://www.google.com/maps/search/?api=1&query=Cyclone%20Cycles&query_place_id=ChIJzZC9WLfBQIYR7JVfhIeHL6Y" target="_blank" rel="noopener">Read all reviews →</a>
     </div>
   </div>
 </section>
 
-<!-- ── Photo Gallery Placeholder ── -->
-<section id="gallery">
-  <div class="container">
-    <p class="section-label">Gallery</p>
-    <h2>Photos</h2>
-    <div class="divider"></div>
-    <div class="gallery-placeholder">
-      <div style="font-size:3rem;margin-bottom:0.5rem;">📷</div>
-      <strong>Photos coming soon</strong>
-      <p>Drop photos into the <code>/photos/</code> folder and update this section.<br>Great shots: the shop floor, Sunday events, cool bikes in inventory.</p>
+<section id="sundays">
+  <div class="wrap sunday">
+    <img src="img/sunday-800.webp" srcset="img/sunday-800.webp 800w, img/sunday.webp 1101w" sizes="(max-width:900px) 100vw, 520px" alt="Neighbors and kids with their bikes at picnic tables on the grass, a guitarist playing" loading="lazy">
+    <div>
+      <p class="eyebrow">Sundays at Cyclone</p>
+      <h2>More than a bike shop.</h2>
+      <p>On a lot of Sunday afternoons the shop turns into a neighborhood hangout: picnic tables, kids on bikes, music, and sometimes something on the grill. Roll in, drop off your bike, and stay a while.</p>
+      <q>Might even get invited to one of their grill outs!</q>
+      <p>The shop is open Sundays from noon. Events vary, so call ahead if you're coming for the food.</p>
     </div>
   </div>
 </section>
 
-<!-- ── Reviews CTA ── -->
-<section id="reviews">
-  <div class="container">
-    <div class="stars">★★★★★</div>
-    <h2>Love Cyclone Cycles?</h2>
-    <p>Reviews help other cyclists find us — especially now that we've moved. Takes 60 seconds and means a lot.</p>
-    <a id="btn-review" href="https://www.google.com/maps/place/Cyclone+Cycles/@29.7056017,-95.4491105,17z/data=!4m17!1m8!3m7!1s0x8640c1b9fcf8951b:0xb78fed471e4b88aa!2s4215+Bellaire+Blvd,+Houston,+TX+77025!3b1!8m2!3d29.7056017!4d-95.4465302!16s%2Fg%2F11b8z0bgpz!3m7!1s0x8640c1b758bd90cd:0xa62f8787845f95ec!8m2!3d29.7056425!4d-95.4464936!9m1!1b1!16s%2Fg%2F1hc250bzw?entry=ttu&g_ep=EgoyMDI2MDQwMS4wIKXMDSoASAFQAw%3D%3D" target="_blank" rel="noopener" class="btn btn-white">
-      ★ Leave a Google Review
-    </a>
-    <p style="margin-top:1rem;font-size:0.85rem;opacity:0.8;">
-      <!-- Replace ChIJG5X4_LnBQIYRqohLHkftj7c above with the real Google Place ID from the Place ID Finder -->
-    </p>
+<section style="padding-top:0">
+  <div class="wrap">
+    <p class="eyebrow">In the shop</p>
+    <h2>Every wall, every rafter.</h2>
+    <div class="gallery">
+      <img class="tall" src="img/wheel-wall-800.webp" alt="Wheels and bikes stacked to the ceiling" loading="lazy">
+      <img class="wide" src="img/interior-800.webp" alt="Showroom packed with bikes and parts" loading="lazy">
+      <img src="img/trade-ins-800.webp" alt="Trade-ins welcome sign over a row of bikes" loading="lazy">
+      <img src="img/bike-row-800.webp" alt="Cruisers lined up outside the shop" loading="lazy">
+      <img class="wide" src="img/storefront-800.webp" alt="The shop front" loading="lazy">
+    </div>
   </div>
 </section>
 
-<!-- ── Footer ── -->
-<footer>
-  <div class="footer-grid">
+<section class="faqsec" id="faq">
+  <div class="wrap faq">
     <div>
-      <h3>Cyclone Cycles</h3>
-      <p>Houston's neighborhood bike shop.<br>Repairs, sales, and community.</p>
+      <p class="eyebrow">Good to know</p>
+      <h2>Before you ride over</h2>
+      <p style="color:var(--ink-soft)">Questions? The fastest answer is a phone call. Mark picks up and he's happy to talk it through.</p>
     </div>
     <div>
-      <h3>Location</h3>
-      <p>4215 Bellaire Blvd<br>Houston, TX 77025</p>
-    </div>
-    <div>
-      <h3>Hours</h3>
-      <p>Mon–Fri: 10am–7pm<br>Sat: 10am–6pm<br>Sun: Noon–4pm</p>
-    </div>
-    <div>
-      <h3>Contact</h3>
-      <p>
-        <a href="tel:7136682104">(713) 668-2104</a><br>
-        <a href="mailto:info@cyclonecycles.com">info@cyclonecycles.com</a>
-      </p>
+      <details open><summary>Do I need an appointment?</summary><p>No. Just bring the bike in. Flats and small fixes are often done the same day, sometimes while you wait. Bigger jobs and builds usually take a day or two.</p></details>
+      <details><summary>Do you buy or trade in used bikes?</summary><p>Yes. Trade-ins are welcome, and we also buy good used bikes. Bring it by and we'll take a look.</p></details>
+      <details><summary>Do you work on e-bikes?</summary><p>Yes, along with scooters, kids' bikes, cruisers, road and mountain bikes, and the vintage ones too.</p></details>
+      <details><summary>My bike is old. Can you still get parts?</summary><p>Very likely. We keep a deep stock of parts, including for older bikes, and riders come from all over Houston for the part nobody else has.</p></details>
+      <details><summary>I'm really tall (or not). Can you fit me?</summary><p>That's one of the things we do best. We'll find you a frame that fits, new or used, and set it up for you.</p></details>
+      <details><summary>Where did you move from?</summary><p>We used to be on Stella Link. Now we're at 4215 Bellaire Blvd, a short ride away, with parking right out front.</p></details>
     </div>
   </div>
-  <div class="footer-bottom">
-    &copy; <span id="yr"></span> Cyclone Cycles &mdash; 4215 Bellaire Blvd, Houston TX 77025
+</section>
+
+<section class="visit" id="visit">
+  <div class="wrap visit-grid">
+    <div>
+      <p class="eyebrow">Visit</p>
+      <h2>Cyclone Cycles</h2>
+      <address>4215 Bellaire Blvd<br>Houston, TX 77025</address>
+      <a class="phone track-call" href="tel:+17136682104"><span aria-hidden="true">📞</span> (713) 668-2104</a>
+      <table class="hours">
+        <tr><td>Monday – Friday</td><td>10 AM – 7 PM</td></tr>
+        <tr><td>Saturday</td><td>10 AM – 6 PM</td></tr>
+        <tr><td>Sunday</td><td>Noon – 6 PM</td></tr>
+      </table>
+      <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Cyclone%20Cycles&destination_place_id=ChIJzZC9WLfBQIYR7JVfhIeHL6Y" target="_blank" rel="noopener">Get directions</a>
+    </div>
+    <iframe class="map" loading="lazy" title="Map to Cyclone Cycles" src="https://maps.google.com/maps?q=Cyclone%20Cycles%2C%204215%20Bellaire%20Blvd%2C%20Houston%2C%20TX%2077025&z=15&output=embed"></iframe>
+  </div>
+</section>
+
+<footer class="bottom">
+  <div class="wrap">
+    <span>© Cyclone Cycles · Houston's neighborhood bike shop · 4215 Bellaire Blvd, Houston, TX 77025</span>
+    <span><a class="track-review" href="https://search.google.com/local/writereview?placeid=ChIJzZC9WLfBQIYR7JVfhIeHL6Y" target="_blank" rel="noopener" style="color:var(--gold)">Been in? Leave us a review</a></span>
   </div>
 </footer>
 
-<script>
-  document.getElementById('yr').textContent = new Date().getFullYear();
+<a class="callbar track-call" href="tel:+17136682104">📞 (713) 668-2104</a>
 
-  document.getElementById('btn-call').addEventListener('click', () => {
-    gtag('event', 'phone_call_click', { event_category: 'engagement' });
+<script>
+  document.querySelectorAll('.track-call').forEach(function (a) {
+    a.addEventListener('click', function () { gtag('event', 'phone_call_click', { event_category: 'engagement' }); });
   });
-  document.getElementById('btn-review').addEventListener('click', () => {
-    gtag('event', 'review_click', { event_category: 'engagement' });
+  document.querySelectorAll('.track-review').forEach(function (a) {
+    a.addEventListener('click', function () { gtag('event', 'review_click', { event_category: 'engagement' }); });
   });
 </script>
-
 </body>
 </html>
